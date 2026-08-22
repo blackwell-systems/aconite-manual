@@ -84,6 +84,7 @@ export default defineConfig({
             { label: 'LFOs', link: '/modulation/lfos/' },
             { label: 'Envelope follower', link: '/modulation/env-follower/' },
             { label: 'The modulation matrix', link: '/modulation/matrix/' },
+            { label: 'Probability', link: '/modulation/probability/' },
           ],
         },
         {
