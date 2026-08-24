@@ -1,6 +1,6 @@
 ---
 title: AI over MCP
-description: "Let an external AI (Claude Desktop, Claude Code, or any MCP client) drive Aconite headlessly: compose with the generative engines, author any parameter, save a complete plugin-loadable preset, and ask the synth to explain itself."
+description: "Let an external AI (Claude Desktop, Claude Code, or any MCP client) drive Aconite: compose with the generative engines, author any parameter, save a complete plugin-loadable preset, ask the synth to explain itself, and drive a running standalone live so you hear its decisions in real time."
 ---
 
 Aconite ships a small **MCP server** that lets an external AI drive the
@@ -18,12 +18,20 @@ arpeggiator, probability filter, clip notes), and save a complete, plugin-loadab
 it makes is **editable instrument state**, a real chord lane and a real set of
 parameters, so you load its work into Aconite and keep tweaking, never a black box.
 
+The AI can also **drive a running Aconite standalone live**: with a running
+instance opted in (a gear-menu toggle), it moves parameters and plays notes on the
+sounding instrument in real time, so you hear its decisions as it makes them and can
+guide it in the same conversation. See [Live control](#drive-a-running-aconite-live)
+below.
+
 :::note
-**One honest caveat: the AI can't hear yet.** The server renders **notes and a
-musical analysis, not audio**, so the AI can reason about the *music* but cannot
-audition *timbre* live. That is the only gap, and it does not limit what it
-authors: every parameter it sets is written into the preset, and a saved preset is
-**complete and sounds fully in the plugin**. You load it and you are the ears.
+**One honest caveat: the AI can't hear its own output yet.** When it composes
+headlessly, the server renders **notes and a musical analysis, not audio**; when it
+drives a live instance, *you* hear the result but the AI does not yet get the audio
+back. So the AI reasons about the *music* (what notes, what harmony) and you are the
+ears for *timbre* (how bright, how gritty, how wide). Nothing else is gated: every
+parameter it sets is real, a saved preset is **complete and sounds fully in the
+plugin**, and live control moves the actual voice.
 :::
 
 ## What it is, and why it is powerful
@@ -186,6 +194,41 @@ Aconite is actually meant to be used and then authors patches that reflect it.
 Asking it "how does the filter section work?" or "what oscillator models are
 there?" is a fast way to learn the instrument yourself.
 
+## Drive a running Aconite live
+
+Everything above drives a *headless* copy of the engines. Aconite can also let the
+AI drive a **running standalone instance** in real time, so you hear its choices as
+it makes them and can steer it mid-conversation ("brighter," "more space," "half the
+notes"). This is off by default and is a deliberate consent boundary, because it
+opens a small local connection the AI uses to move your controls.
+
+**Turn it on (in the standalone):** open the **gear menu** in the header and choose
+**Enable AI / MCP control**. A status dot appears on the gear: **amber** means it is
+listening for a connection, **green** means an AI client is connected. Turn it off
+the same way. The setting is per session and is never saved into a preset, so a
+plugin never silently listens. The listener is **localhost only** (`127.0.0.1`) and
+Standalone only.
+
+**Connect the AI:** ask your client to **connect to the live instance** (the
+`connect_live` tool; it defaults to `127.0.0.1:51703`). While connected:
+
+- `set_param` / `get_param` now read and move the **running voice** instead of the
+  headless session, so a change is audible immediately.
+- **`play_note`** plays a note on the live instrument (with an optional hold time),
+  and **`all_notes_off`** is a panic.
+- **`disconnect_live`** returns to headless composing.
+
+The tool names do not change, so the AI works the same way; only the target swaps
+from an offline render to the sounding instrument. A typical session: you enable the
+toggle, tell the AI "connect and play me something dark," and it connects, sets a
+patch, plays a phrase, and adjusts by your spoken feedback while you listen.
+
+:::caution
+Only enable this when you want an AI to control the instrument. It can move any
+control and play notes. It listens on your machine only (never the network), one
+client at a time, and stops the moment you toggle it off or close the standalone.
+:::
+
 ## Worked examples
 
 Talk to the AI the way you would to a patch designer. A few prompts to try, and
@@ -222,10 +265,11 @@ slow modulation sweep, because the knowledge map tells it those are the tools fo
 ## The one caveat
 
 Everything above is here today: the AI authors complete, real patches, sets any
-parameter, saves and loads real presets, and understands the instrument. The single
-gap is audition. The headless server renders **notes and analysis, not audio**, so
-the AI can reason about the *music* (what notes, what harmony, how dense) but cannot
-yet hear the *timbre* (how bright, how gritty, how wide) to tweak it by ear. That
-judgement stays with you: a preset it saves is complete and sounds fully in the
-plugin, so you load it and listen. Live, real-time audition over MCP is on the
-roadmap; it is the one thing this surface does not yet do.
+parameter, saves and loads real presets, understands the instrument, and — with the
+gear toggle on — drives a **running** standalone in real time. The single remaining
+gap is that the AI cannot yet **hear its own output**. Headless, the server renders
+**notes and analysis, not audio**; live, *you* hear the sounding instrument but the
+audio is not fed back to the AI. So it reasons about the *music* (what notes, what
+harmony, how dense) and you are the ears for *timbre* (how bright, how gritty, how
+wide), guiding it as it plays. Feeding live audio back for the AI to analyse is on
+the roadmap; it is the one thing this surface does not yet do.
