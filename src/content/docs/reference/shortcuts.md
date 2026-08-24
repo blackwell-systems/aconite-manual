@@ -4,8 +4,8 @@ description: The mouse gestures and keyboard shortcuts that apply across the who
 ---
 
 The gestures and shortcuts that apply everywhere in Aconite. As a head start:
-**drag** a knob to change it, **double-click** to reset it, and **hold Shift or
-Cmd** while dragging for fine control.
+**drag** a knob to change it, **scroll** over it to nudge it, **double-click** to
+reset it, and **hold Shift or Cmd** while dragging (or scrolling) for fine control.
 
 ---
 
@@ -20,7 +20,8 @@ envelope times, LFO rates, FX mix levels, and all others.
 | **Shift + drag** | Fine control. Moves the value in smaller increments for precise adjustments. |
 | **Cmd + drag** (macOS) / **Ctrl + drag** (Windows) | Fine control, same as Shift. |
 | **Double-click** | Reset to the default value. |
-| **Scroll wheel** | Nudge the value up or down. |
+| **Scroll wheel** | Hover the control and roll the wheel to nudge the value up or down a step at a time (no drag needed). |
+| **Shift + scroll wheel** | Fine nudge. Same as scrolling, in smaller increments for precise adjustments. |
 | **Right-click** | Open the context menu: Modulate, MIDI Learn, reset, and copy/paste options (see below). |
 
 :::tip

@@ -24,7 +24,7 @@ Five modes decide how held keys become sounding voices:
 | Mode | What it does |
 |------|-------------|
 | **Poly** | Full polyphony: every key sounds its own voice |
-| **Duo** | Two-voice polyphony |
+| **Duo** | True two-note duophonic: the two priority notes of what you hold sound. A third note pushes one out; releasing one of the pair while a third is held brings that third note back (a note reservoir). Note Priority (Last/Highest/Lowest) picks the two winners; glide and unison apply per note |
 | **Mono** | A single sounding voice; each new note retriggers the envelopes |
 | **Legato** | A single voice that glides to each new note without retriggering, so envelopes keep running |
 | **Latch** | A single held note that new notes replace, and that keeps sounding after you lift the key |

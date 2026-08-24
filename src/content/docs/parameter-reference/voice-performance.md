@@ -11,7 +11,7 @@ A terse lookup for the voicing, play-mode, and scene controls. See
 
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Play Mode | Poly plays chords; Duo splits into two independent voices; Mono and Legato are single-voice (Legato only re-triggers envelopes on a gap in playing); Latch holds the last note until the next is played. | Poly / Duo / Mono / Legato / Latch |
+| Play Mode | Poly plays chords; Duo is true two-note duophonic (the two priority notes sound, with a note reservoir); Mono and Legato are single-voice (Legato only re-triggers envelopes on a gap in playing); Latch holds the last note until the next is played. | Poly / Duo / Mono / Legato / Latch |
 | Voices | Maximum simultaneous notes before the oldest is stolen. | 1 to 16 |
 | Note Priority | Which note wins when several are held in a mono mode. | Last / Highest / Lowest |
 | Glide | Portamento time: how long the pitch slides from the previous note to the new one (zero is an instant jump). | time |

@@ -4,10 +4,11 @@ description: "The shared control behaviors: knob dragging, fine-adjust, reset, t
 ---
 
 Aconite's controls behave the same way everywhere, so you only learn them once.
-Knobs respond to **drag**, **double-click to reset**, and **hold Shift or Cmd for
-fine adjustment**. Right-clicking a control opens the **Modulate** menu and shows
-its live modulation rings; controls can be **MIDI-learned**; and hovering reveals
-a tooltip where it teaches something non-obvious.
+Knobs respond to **drag**, **scroll-wheel nudge**, **double-click to reset**, and
+**hold Shift or Cmd for fine adjustment**. Right-clicking a control opens the
+**Modulate** menu and shows its live modulation rings; controls can be
+**MIDI-learned**; and hovering reveals a tooltip where it teaches something
+non-obvious.
 
 This page covers those shared behaviors in one place, so the rest of the manual
 can focus on what each control does rather than how to operate it.
@@ -25,9 +26,21 @@ pointing device and gives you smooth, continuous travel across the full range.
 - **Double-click** any knob to snap it back to its default value. If you have made
   a mess and want to start that parameter over, double-click is the fastest reset.
 
+## Scrolling to adjust
+
+**Hover any knob or fader and scroll the mouse wheel** to nudge its value up or
+down a step at a time, without having to click and drag first. It is the quickest
+way to make a small change: point at a control, roll the wheel, done.
+
+- **Hold Shift** while scrolling for a **fine step**, the same surgical precision
+  you get from Shift-dragging, one small increment per wheel notch.
+- Scrolling works everywhere continuous controls do, including the mixer faders and
+  the discrete stepped cells (like the mixer's rarity divider), so you can spin
+  through their positions with the wheel too.
+
 :::tip
 The same behaviors apply to sliders and other continuous controls, not just knobs.
-Drag to change, Shift-drag for fine, double-click to reset: everywhere.
+Drag to change, scroll to nudge, Shift for fine, double-click to reset: everywhere.
 :::
 
 ## Entering a value directly

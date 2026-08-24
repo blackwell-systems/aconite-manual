@@ -6,29 +6,50 @@ description: The Minimoog-style level mixer and Mix Drive, the mixer's overdrive
 ![The mixer panel](../../../assets/screenshots/panel-mixer.png)
 
 The **mixer** sets the level of each source before the filter, in the classic
-Minimoog style, and adds **Mix Drive**, a per-voice overdrive that fattens and
-saturates each playing voice's combined signal as you push it, giving you dirt
-before the filter even touches it. Because it runs per-voice rather than on a
-shared bus, chords saturate more three-dimensionally: each voice's harmonics are
-generated independently, so the result never collapses into a single smeared
-distortion cloud.
+Minimoog style, laid out as a **channel-strip console**: each source is its own
+framed channel, like a strip on a mixing desk. It also adds **Mix Drive**, a
+per-voice overdrive that fattens and saturates each playing voice's combined
+signal as you push it, giving you dirt before the filter even touches it. Because
+it runs per-voice rather than on a shared bus, chords saturate more
+three-dimensionally: each voice's harmonics are generated independently, so the
+result never collapses into a single smeared distortion cloud.
 
-## The five faders
+## The channel strips
 
-The mixer has a fader for each sound source. All five run simultaneously; this is
-not a crossfade or an either-or selection:
+The mixer has a channel strip for each sound source. All five run simultaneously;
+this is not a crossfade or an either-or selection:
 
-| Fader | What it controls |
-|-------|-----------------|
+| Channel | What it controls |
+|---------|-----------------|
 | **Osc 1** | Level of oscillator 1 into the mix. |
 | **Osc 2** | Level of oscillator 2 into the mix. |
 | **Osc 3** | Level of oscillator 3 into the mix. |
 | **Sub** | Level of the [sub oscillator](/sources/sub-noise/). |
 | **Noise** | Level of the [noise source](/sources/sub-noise/). |
 
-Because the sources are independent faders (not a crossfade), any combination can
-be active at once. You can run all three oscillators at full level, or bring in
-just a whisper of noise, or silence Osc 2 entirely while Osc 1 and 3 play.
+Because the sources are independent channels (not a crossfade), any combination
+can be active at once. You can run all three oscillators at full level, or bring
+in just a whisper of noise, or silence Osc 2 entirely while Osc 1 and 3 play.
+
+### Reading a channel strip
+
+Each channel is framed and topped with a **colour cap** that identifies the
+source at a glance. Inside the frame, from top to bottom:
+
+- A **fader** sets the source's level, running alongside a **segmented LED meter**
+  that lights up with the live signal so you can see how hard each source is
+  actually driving the mix, not just where its fader sits.
+- A **dB readout** shows the fader's exact gain as a number.
+- An **M** mute button silences that source instantly without moving the fader,
+  so you can drop a layer out and bring it straight back at the level you had set.
+- A per-source **CHANCE** stack (the `%` chip, the rarity divider, and the odds
+  readout) lives below the mute. It is covered in full under
+  [Per-source Probability](#per-source-probability-the-chance-stack) below.
+
+The five source strips sit together on the left. The **RES** return channel is
+set apart on the right, past a divider and in its own colour (see
+[The RESO return channel](#the-reso-return-channel)), and a horizontal **DRIVE**
+slider spans the master band along the bottom (see [Mix Drive](#mix-drive)).
 
 :::note
 The mixer is **per-scene**. The faders, mutes, per-source odds, and Mix Drive all follow the
@@ -55,13 +76,14 @@ Right-clicking a *fader* opens its **Modulate / MIDI-learn** menu instead. Norma
 lives on the background so it does not compete with the per-fader menu.
 :::
 
-## Per-source Probability (the odds chip)
+## Per-source Probability (the CHANCE stack)
 
-Each of the five sources carries a small **odds chip** showing a percentage: the
-**chance that source sounds on a given note**. At **100%** (the default) the source
-plays every note, so a normal patch is unchanged. Lower it and that source starts to
-drop out at random from note to note: set Osc 3 to 60% and it speaks on roughly six
-notes in ten while the others play through.
+Each channel strip carries a small **CHANCE stack** below its mute, built around a
+**`%` chip** showing a percentage: the **chance that source sounds on a given
+note**. At **100%** (the default) the source plays every note, so a normal patch is
+unchanged. Lower it and that source starts to drop out at random from note to note:
+set Osc 3 to 60% and it speaks on roughly six notes in ten while the others play
+through.
 
 Each source rolls its own independent dice, so the sources come and go in ever-shifting
 combinations rather than in lockstep. It is the fastest way to make a static stack of
@@ -145,9 +167,12 @@ A few things worth knowing when you start tweaking levels:
 ## Mix Drive
 
 **Mix Drive** is an analog-style overdrive that sits between the mixer output and
-the filter input. Every voice's mixed signal runs through it before anything else
-in the signal path touches it, which means it colours the material that then gets
-further shaped by the [filter](/filters/the-two-filters/).
+the filter input. On the console it is the horizontal **DRIVE** slider spanning
+the master band along the bottom of the mixer, under all the channel strips, so it
+reads as the stage every source passes through on the way out. Every voice's mixed
+signal runs through it before anything else in the signal path touches it, which
+means it colours the material that then gets further shaped by the
+[filter](/filters/the-two-filters/).
 
 At its minimum, Mix Drive is a **true bypass**: the clean signal path is completely
 untouched, not just quiet. The moment you move it off zero, the drive stage engages.
