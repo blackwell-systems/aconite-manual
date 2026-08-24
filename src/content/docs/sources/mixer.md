@@ -68,6 +68,26 @@ combinations rather than in lockstep. It is the fastest way to make a static sta
 oscillators feel alive and generative: dial back the odds on a layer or two and hold a
 pattern, and the timbre keeps rearranging itself without ever repeating exactly.
 
+### Reaching the rare tail (the rarity divider)
+
+The `%` chip covers the everyday range (1–100%). To go rarer than that — the "fires once
+in a long take" surprise that keeps an ambient patch alive for hours — each source has a
+**rarity divider** cell directly below its chip:
+
+| Setting | Meaning |
+|---------|---------|
+| **×1** | Off (default): the source fires at exactly the % shown. |
+| **÷100 / ÷1k / ÷10k / ÷100k** | Divide the % into the rare tail. |
+
+Think of it as scientific notation split across two rows: the `%` chip is the *mantissa*
+and the divider is the *order of magnitude*. The firing odds are simply **chance ÷ divider**,
+so a chip at `50%` with `÷100` fires `1 in 200`, and `20%` with `÷1k` fires `1 in 5000`.
+(There is no `÷10` — a 10× drop is just a lower %, which you'd dial on the chip itself.)
+
+A third row under each source is an **always-on readout** showing what actually fires, in
+compact `1:N` form (`1:200`, `1:5k`) — so you never have to do the arithmetic. Click or
+scroll the divider cell to cycle it; leave it at `×1` and the mixer behaves exactly as before.
+
 The odds are also [modulation matrix](/modulation/matrix/) destinations, one per source:
 **Osc 1 Probability, Osc 2 Probability, Osc 3 Probability, Sub Probability,** and **Noise Probability**. Sweep a
 source's odds with an LFO or envelope to fade a layer from "always there" to "rare
