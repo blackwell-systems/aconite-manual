@@ -115,6 +115,35 @@ harmonizer voices above a held chord, and building diatonic triads from a single
 The interval grid applies to the held-note modes. Scale-walk modes and Grid mode carry
 their own pitch models, so the grid hides itself when it does not apply.
 
+## Graded odds: make a note or interval fire less than always
+
+Both the **KEY** grid (the per-pitch-class degrees) and the **INTERVALS** grid can
+carry **per-cell firing odds**. A cell is not just on or off: each one holds a
+percentage, and that percentage is the chance the note or interval actually plays.
+
+- On the **KEY** grid, a cell's odds are the chance that pitch class sounds when it
+  comes up: pull a degree down to, say, 40% and that note drops out of the pattern
+  most of the time, thinning the melody around it while the rest of the key stays
+  solid.
+- On the **INTERVALS** grid, a cell's odds are the chance that interval is stacked:
+  set a 7th to 30% and the harmony sometimes voices the extension and sometimes
+  leaves it out, so the chord breathes instead of repeating the same stack every time.
+
+Every cell defaults to **100%** (always fires), which is exactly the plain on/off
+behaviour, so nothing changes until you dial an odds down. The controls on a graded
+cell:
+
+- **Drag** up or down to set the odds.
+- **Click** to flip the cell in or out entirely (mask it off, or bring it back).
+- **Double-click** to reset it to 100%.
+- **Scroll** over it to nudge the odds.
+
+A gear-menu preference, **Graded odds: Heat / Fill**, chooses how the odds are drawn
+on the grid, either as a heat shade across the whole cell or as a rising fill.
+Combined with the arp's [Probability and Distribution](#shaping-the-random-draw-distribution)
+controls, per-cell odds let you compose a pattern that is *mostly* a fixed melody but
+loosens in exactly the places you choose.
+
 ## Rhythm: swing, probability, Euclidean fill
 
 A shared rhythm layer shapes the timing across every mode:

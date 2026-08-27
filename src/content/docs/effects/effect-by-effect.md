@@ -7,8 +7,9 @@ description: "A reference to each of the twelve effects: what it's for, its key 
 
 Aconite ships **twelve effects**: Chorus (8 models), Phaser, Delay (3 voicings),
 Multi-tap delay (with per-tap tempo sync), Reverb (Plate / Room / Hall), Tape,
-Distortion (5 modes), Bit-crusher, Compressor (4 topologies), Transient shaper, EQ
-(3 voicings), and Stereo Imager. This chapter covers each one: what it's for, its
+Distortion (5 modes), Bit-crusher, Compressor (4 topologies), Transient designer
+(Single / Multi / Curve), EQ (6 type-selectable bands), and Stereo Imager. This
+chapter covers each one: what it's for, its
 key controls, and its hero visualization.
 
 For how the rack chain works as a whole (enabling slots, reordering, insert vs
@@ -129,22 +130,59 @@ Time or Sync + Division, Gain, Pan, EQ.
 ![The Reverb panel](../../../assets/screenshots/panel-fx-reverb.png)
 
 One reverb with three algorithms, each suited to a different acoustic context.
-
 **Plate** produces a lush, dense, diffuse tail, the kind of reverb most people hear
-when they think "reverb." An input **Tone** control shapes how bright the signal
-enters the plate. **Room** is a feedback-delay-network room with adjustable
-**Mod Depth** for tail lushness: more modulation gives the reverb a shimmer.
-**Hall** is a large concert-hall wash with prominent early reflections (**Er Level**)
-and warm, frequency-dependent decay that naturally darkens at the tail; it is the algorithm
-the sound takes the longest to decay on.
+when they think "reverb." **Room** is a feedback-delay-network room with a
+subtle shimmer. **Hall** is a large concert-hall wash with prominent early
+reflections and warm, frequency-dependent decay that naturally darkens at the tail;
+it is the algorithm the sound takes the longest to decay on. Pick one from the
+segmented **Algo** switch (Plate / Room / Hall).
 
 Near-maximum **Decay** on any algorithm yields an effectively infinite tail: the
-reverb becomes a pad in itself, sustaining long past any note you play. **Pre-Delay**
-pushes the reverb onset back in time, keeping the dry attack clean before the room
-opens up.
+reverb becomes a pad in itself, sustaining long past any note you play. **Pre**
+(pre-delay) pushes the reverb onset back in time, keeping the dry attack clean
+before the room opens up.
 
-**Key controls:** Algorithm (Plate / Room / Hall), Mix, Size, Decay, Damp,
-Pre-Delay, Tone (Plate), Mod Depth (Room + Hall), Er Level (Hall).
+**The Amount Canvas — how much reverb, per frequency.** The reverb's FX-slot view
+is not a bank of knobs. Its hero is an editable **amount canvas**: a curve across
+the frequency spectrum that sets *how much reverb each band gets*. Pull a band
+**down** to keep those frequencies dry (a solid, un-washed low end); push a band
+**up** to make them **bloom** into the tail (an airy, singing top). The tail's
+length is unchanged: you are shaping how much of each frequency is sent into the
+reverb, not re-EQing the wet signal. Behind the curve runs a **live dry/wet
+spectrum** so you shape against what is actually playing.
+
+- **Split and merge bands.** The canvas starts as a single amount region and you
+  can split it into as many as **five bands**, each with its own depth, dragging
+  the crossovers to decide where one band ends and the next begins. Merge them back
+  down when you want a simpler shape. The bands and their edges travel with the
+  patch.
+- **Per-band movement.** Each band also carries its own **modulation** amount: dial
+  it up and that band's reverb send drifts gently over time (a slow, breathing
+  swirl on just the highs, say, while the body stays still). A global **Move** rate
+  sets how fast that movement runs.
+
+**The no-knob chip macros.** Below the canvas, a row of chips holds the reverb's
+character controls with no dedicated knobs: **Mix**, **Decay**, **Damp**, **Tone**,
+**Size**, **Pre**, **Move**, and **ER** (early-reflection level). Grab a chip and
+drag to set it.
+
+**The fullscreen editor.** A small glyph in the corner of the slot pops the reverb
+out into a **large, resizable window** for detailed work. The popout gives the
+amount canvas a full frequency frame: a **keyboard note-ruler** across the top, dB
+gutters down the sides, a frequency ruler along the bottom, and **L/R in and out
+meters** so you can see the reverb's level at a glance. Alongside the per-band DEPTH
+and per-band MOD editing, the popout exposes an **early-reflections** zone (Model /
+Diffuse / Level / Pre) and a **space** zone (Decay / Size / Mix / Damp / Tone / Move
+/ Swirl), giving the whole reverb room to breathe without leaving the effect.
+
+Like the EQ, transient designer, bit-crusher, and imager, the reverb follows
+Aconite's [no-knob / direct-manipulation](/effects/using-the-rack/#no-knob-effects-the-display-is-the-control)
+house style: the display *is* the control.
+
+**Key controls:** Algo (Plate / Room / Hall), amount canvas (per-band depth,
+1–5 bands via split/merge), per-band modulation, Mix, Decay, Damp, Tone, Size, Pre,
+Move, ER; popout: early-reflection Model / Diffuse / Level / Pre, space Decay /
+Size / Mix / Damp / Tone / Move / Swirl.
 
 ---
 
@@ -184,34 +222,45 @@ Reproduce EQ (Off / NAB / IEC), Machine profile.
 ![The Distortion panel](../../../assets/screenshots/panel-fx-distortion.png)
 
 A front-and-centre overdrive and distortion unit with five distinct clipping modes.
-Drive pushes the signal into the mode-selected curve; **Tone** tames fizz at the
-top; **Output** sets the post-distortion level after any makeup.
+Each mode is a **voiced pedal chain**, not just a relabelled curve: it carries its
+own pre- and post-emphasis EQ so it responds like the real circuit it is modelled
+on. **Drive** pushes the signal into the mode-selected chain; **Tone** tames fizz at
+the top; **Output** sets the post-distortion level after any makeup.
 
 Each mode has a different harmonic character:
 
 - **Tube**: warm asymmetric soft-clip, emphasising even harmonics for a thick,
-  musical overdrive reminiscent of a pushed tube amp.
+  musical overdrive reminiscent of a pushed tube amp. Its bias **breathes with your
+  playing dynamics**, so the even-harmonic warmth swells as you dig in.
 - **Transistor**: aggressive hard clip, rich in odd harmonics, more abrasive and
   cutting than Tube.
-- **Diode**: a soft-clip topology in the style of classic overdrive pedals, slightly
-  asymmetric, with a rounded top that retains articulation.
-- **Fuzz**: cascaded high-gain stages that push toward a near-square wave, with the
-  dense harmonic content of a germanium or silicon fuzz.
+- **Diode**: a true Tube-Screamer voicing: a mid-hump before the clip and a rolled-
+  off top after it give the classic overdrive-pedal bark, slightly asymmetric, that
+  cuts through a mix while keeping articulation.
+- **Fuzz**: full Big-Muff-style staging: cascaded soft-clip stages with a mid-scoop
+  between them push toward a near-square wave with the dense, thick harmonic content
+  of a germanium or silicon fuzz.
 - **Octave**: a full-wave rectification that shifts the fundamental up an octave and
   produces a cocked-wah-style tonal character.
 
-**Bias** injects a DC offset into the signal before the clipper, which unbalances
-the positive and negative half-cycles and introduces even harmonics on any mode.
-**Sag** models the power supply rail collapsing under load: the amp breathes and
-compresses dynamically with the signal level, the way an overdriven amp behaves when
-it runs out of headroom.
+Shared shaping controls sit alongside the mode:
+
+- **Bias** injects a DC offset before the clipper, unbalancing the positive and
+  negative half-cycles and introducing even harmonics on any mode.
+- **Symmetry** sets the Diode's up-vs-down clipping asymmetry (its two-up-one-down
+  knee), a different kind of asymmetry from Bias that shapes the Diode voicing's grit.
+- **Sag** models the power-supply rail collapsing under load: the amp breathes and
+  compresses dynamically with the signal level, the way an overdriven amp behaves
+  when it runs out of headroom.
+- **Starve** is the Fuzz gate: it chokes and spits the decaying tail, the Fuzz-Face
+  splutter you get when a dying fuzz circuit runs out of current.
 
 The hero visualisation shows a **transfer curve** that reacts live to Drive and Bias
 settings, alongside the shaped waveform, so you can see the clipping action as well
 as hear it.
 
 **Key controls:** Drive, Mode (Tube / Transistor / Diode / Fuzz / Octave), Tone,
-Bias, Sag, Output, Mix.
+Bias, Symmetry (Diode), Sag, Starve (Fuzz), Output, Mix.
 
 ---
 
@@ -219,25 +268,68 @@ Bias, Sag, Output, Mix.
 
 ![The Bit-crusher panel](../../../assets/screenshots/panel-fx-crush.png)
 
-Two independent lo-fi operations that you can engage separately or together.
+Two independent lo-fi operations that you can engage separately or together, now
+made frequency-conscious so you can crush a band and keep the rest of the signal
+pristine.
 
-**Bit-depth reduction** uses a mid-tread quantizer to reduce the word length of the
-signal down to around one bit at the extreme end. The result is a stepped, gritty,
-aliased texture: subtle at 14–15 bits, obvious and aggressive below 8. An optional
-**Dither** toggle adds TPDF noise before quantization, which trades the harsh
-quantization distortion for a gentler hiss, preserving perceptual detail in quiet
-passages the way it does in professional digital audio mastering.
+**Bit-depth reduction** reduces the word length of the signal down to around one bit
+at the extreme end. The result is a stepped, gritty, aliased texture: subtle at
+14–15 bits, obvious and aggressive below 8. A **Quant** choice sets how the
+quantizer straddles zero: **Mid-tread** keeps a code right at zero so silence stays
+silent (the musical default), while **Mid-riser** centres the steps across zero,
+so at one bit it snaps to a hard centred square, the most extreme "true one-bit"
+tone.
 
 **Sample-rate reduction** is a sample-and-hold decimator that drops the effective
 sample rate, generating aliasing deliberately for the character. Unlike most
 anti-aliasing in the signal path, this aliasing is the point: the staircase
 artefacts and foldback produce the crunchy, digital lo-fi texture of early samplers
-and video game sound hardware.
+and video game sound hardware. A **Jitter** control perturbs the resample clock: at
+zero the downsample clock is perfectly periodic for a cleanly digital alias set,
+and raising it loosens the clock for a grittier, less-periodic, vintage-sampler
+character.
+
+**Crush a band, keep the rest.** A draggable **Crush Band** decides which
+frequencies the crush actually touches. Everything below the low edge and everything
+above the high edge passes through completely clean, and only the band between them
+is crushed, so you can grind the mids while the sub stays solid and the air stays
+pristine. Set the band wide open (low edge at zero, high edge at the top) and the
+whole signal is crushed as before. The clean shoulders and the crushed band sum back
+together exactly, so narrowing the band never loses signal, it only decides what gets
+the treatment.
+
+**Filter** places an anti-imaging low-pass relative to the crush. **Post** (the
+default) is a gentle de-imaging roll-off *after* the crush that tames the harshest
+imaged top; **Pre** is a steeper roll-off *before* the crush for a clean
+alias-free-below-rate lo-fi mode; **Off** removes it entirely for the rawest result.
+The corner tracks the **Tone** control in every case.
+
+**Dither** trades the raw quantization grit for a smoother noise floor. **Off**
+keeps the correlated buzz (the default). **TPDF** adds triangular dither that
+smooths the quantization buzz into a steadier, noisier lo-fi. **Shaped** noise-shapes
+the error so the quantization noise is pushed up out of the mids and out of the way.
 
 A gentle post **Tone** control rolls off the harshest top end when the aliasing gets
 too aggressive, so you can keep the crunch without the ice-pick frequencies.
 
-**Key controls:** Mix, Bits (1–16), Rate, Dither (Off / On), Tone.
+**The no-knob editor — the display is the control.** Like the EQ and transient
+designer, the bit-crusher has no rows of knobs. A **time scope** draws the crushed
+staircase over a ghost of the input, both from the real audio playing through the
+effect, so you watch the crush bite into what you actually hear. The **Crush Band**
+sits on a draggable spectrum rail: grab its edges to set which frequencies get
+crushed. A paired **Bits / Rate** header sets depth and rate together, and a chip row
+along the bottom holds **Tone**, **Jitter**, **Filter**, **Quant**, **Dither**, and
+**Mix**. Its Insert/Return routing row stays put so you can run it in line or as a
+send.
+
+**Modulation.** **Rate**, **Mix**, and **Jitter** join **Bits** and **Tone** as
+[mod-matrix](/modulation/matrix/) destinations, so an LFO on Rate gives rhythmic
+sample-rate wobble, an envelope on Mix fades the crush in with each note, and a slow
+LFO on Jitter drifts the alias character over time.
+
+**Key controls:** Mix, Bits (1–16), Rate, Crush Band (low / high edge), Jitter,
+Filter (Post / Pre / Off), Quant (Mid-tread / Mid-riser), Dither (Off / TPDF /
+Shaped), Tone.
 
 ---
 
@@ -275,29 +367,66 @@ Release, Knee, Makeup, Auto/Manual makeup, Amount (Grit), Drive (Grit), Tone (Gr
 
 ---
 
-### Transient shaper
+### Transient designer
 
-![The Transient shaper panel](../../../assets/screenshots/panel-fx-transient.png)
+![The Transient designer panel](../../../assets/screenshots/panel-fx-transient.png)
 
-A threshold-free transient designer that reshapes a sound's dynamic envelope without
-any gain-reduction threshold to set. There are only two controls that matter:
-**Attack** and **Sustain**.
+A threshold-free, frequency-conscious transient designer that reshapes a sound's
+dynamic envelope with no gain-reduction threshold to set. It works by comparing a
+fast and a slow envelope of the signal, so it responds to the *shape* of each hit,
+not its level: a quiet note and a loud one of the same shape get the same treatment.
 
-**Attack** controls the onset of the sound: drag it toward punchier and transients
-sharpen and snap forward; drag it toward softer and the attack becomes more rounded,
-blending into the texture. **Sustain** controls the body and tail: longer stretches
-the decay out, tighter shortens and tightens the body so the sound clears more
-quickly.
+Three modes take you from broad to surgical:
 
-Both channels are processed with the same gain so the stereo image never shifts
-under compression. An **Output** level sits at the end for makeup.
+- **Single** shapes the whole sound with one attack amount and one sustain amount.
+  **Attack** controls the onset: push it toward punchier and transients sharpen and
+  snap forward; pull it softer and the attack rounds off, blending into the texture.
+  **Sustain** controls the body and tail: longer stretches the decay out, tighter
+  shortens and tightens the body so the sound clears more quickly.
+- **Multi** splits the signal into low, mid, and high bands and shapes each one
+  independently, so an attack boost can snap the highs without dragging up low-end
+  rumble, and a sustain move on the body doesn't pump the top.
+- **Curve** is the flagship no-knob mode: you draw the shaping per frequency.
 
-The transient shaper works well on plucks, mallets, percussion, and any sound where
-you want to control how much of the attack vs. sustain reaches the listener without
-touching EQ or compression thresholds.
+**The Curve editor — draw your transients.** In Curve mode the panel hands the
+detail region to two side-by-side curves, **TRANSIENT** (warm) and **SUSTAIN**
+(cool). Each is a three-node curve, **LOW / MID / HIGH**, that you shape by dragging
+a node per band: raise the TRANSIENT curve at the lows to punch the kick, ease the
+HIGH band on the SUSTAIN curve to tame a ringing tail. There are no numeric knobs to
+chase: the curve *is* the control, and the node positions are the parameters, so a
+patch round-trips exactly.
 
-**Key controls:** Mix, Attack (softer ↔ punchier), Sustain (tighter ↔ longer),
-Output.
+The nodes are **movable in frequency**, not pinned: drag a node **left or right** to
+choose which frequency region it shapes, as well as up or down for how much. The
+three band centres are shared between the TRANSIENT and SUSTAIN curves, so moving a
+node's frequency in one panel moves it in the other, keeping the two curves aligned.
+
+**Toggle each phase on or off.** A small dot in the corner of each phase panel mutes
+just that phase's shaping without deleting its curve: click the TRANSIENT dot to
+silence the attack shaping, the SUSTAIN dot to silence the sustain shaping. The
+curve stays visible and editable (the panel dims to show it is muted), so you can
+audition a sound with only the attack move, only the sustain move, or both.
+
+Behind both curves runs a **live waveform backdrop** showing the real audio playing
+through the effect: you see the actual input alongside the actual shaped output and
+the difference between them, so you are shaping against what you hear, not a diagram.
+
+**Ballistics and output.** A **Speed** control sets how snappy or smooth the shaping
+reacts: snappier catches sharp drum onsets, smoother suits sustained or already-dense
+material and avoids grit. **Mix** blends the shaped signal against the dry, and
+**Output** trims the makeup level at the end. A gentle output **soft-clip** can tame
+the peak rise an attack boost creates without a hard ceiling, and **Pump** ducks the
+body just after each onset so a transient pops from the body dropping rather than the
+peak rising: punch without raising level.
+
+Both channels are shaped with the same gain so the stereo image never shifts. The
+transient designer works on plucks, mallets, percussion, drum loops, and any sound
+where you want to control how much of the attack vs. sustain reaches the listener,
+per frequency, without touching EQ or compression thresholds.
+
+**Key controls:** Mode (Single / Multi / Curve), Attack (softer ↔ punchier), Sustain
+(tighter ↔ longer), per-band Transient / Sustain curve with movable band frequency +
+per-phase on/off (Curve mode), Speed, Pump, soft-clip, Mix, Output.
 
 ---
 
@@ -305,30 +434,50 @@ Output.
 
 ![The Parametric EQ panel](../../../assets/screenshots/panel-fx-eq.png)
 
-A three-band parametric EQ (low shelf, mid bell, high shelf) plus a single
-**Tilt** knob for a whole-patch brighter/darker sweep. Three voicings change how the
-bands behave:
+A six-band parametric EQ where every band is a full, type-selectable filter, plus a
+one-knob **Tilt** for a whole-patch brighter/darker sweep. Each band picks its own
+**type**: **Bell**, **Low shelf**, **High shelf**, **High-pass**, **Low-pass**, or
+**Notch**, so you can build any shape you need, from a couple of broad shelves to a
+surgical notch and a high-pass, without being locked to fixed band roles.
 
-- **Clean**: textbook parametric response. The mid bell's **Q** is exposed directly,
-  so you set the bandwidth yourself.
-- **Console**: the mid Q is derived from the gain amount rather than set manually.
-  Wide on cuts, tight on boosts. This proportional-Q behaviour matches the feel of
-  classic mixing desk EQs (API, Neve style), where the bandwidth tracks the amount.
-- **Passive**: a summed-shelf voicing. A broad boost pairs with a resonant dip just
-  above it, giving each band a more complex, musical shape. The high band becomes a
-  tube-influenced bell rather than a straight shelf.
+Per band you set **Frequency**, **Gain** (inert on the pass and notch types), **Q**
+(the bandwidth or slope), and an independent **channel** — **Stereo**, **Mid**, or
+**Side** — so you can, for example, tighten only the centre of the stereo field
+without touching the sides, or roll off the Side lows to firm up the low end. Each
+band has its own **On** switch, and any band left off or flat is a true bypass.
 
-Each band has an independent **channel** selector (Stereo, Mid, or Side), so you
-can, for example, EQ only the centre of the stereo field without touching the sides,
-or tilt only the Side content darker to focus the mix.
+A **Model** colours the whole EQ with **analog-accurate top-octave response** (the
+high bands track the shape of a real analog EQ rather than the "cramped" digital
+one): **Clean** is a textbook transparent response (the exact clean reference),
+**Console** leans into classic mixing-desk character, and **Passive** evokes the
+famous passive program EQ where a broad boost and a nearby dip interact musically:
+the most coloured of the three.
 
-The hero visualisation is a **live spectrum analyser** with the EQ response curve
-overlaid and draggable band nodes: drag a node in the display to move its frequency
-and gain together, for a direct, visual approach.
+**Drive and Variance (subtle, optional, default off).** Two controls add analog
+life on top of the curve, both off by default so a fresh EQ is transparent:
 
-**Key controls:** Mix, Model (Clean / Console / Passive), Low frequency / gain, Mid
-frequency / gain / Q, High frequency / gain, Tilt, per-band channel (Stereo / Mid /
-Side).
+- **Drive** adds a gentle saturation whose *character follows the model* (Clean adds
+  nothing, Console is subtle, Passive is the most coloured). It saturates
+  per-band, so a boosted band drives harder than a flat one, the way a real analog
+  EQ colours the frequencies you push.
+- **Variance** adds a tiny, static left/right component tolerance, the channel-to-
+  channel drift a real pair of analog channels always has. It is deliberately
+  small: a touch of width and life, never an obvious effect.
+
+**The no-knob editor — the curve is the control.** The EQ has no rows of knobs. The
+response curve itself is what you touch: **drag a node** to move a band's frequency
+and gain together, **scroll** over it to widen or tighten its Q, and **click** a band
+to focus it. Behind the curve runs a **live spectrum analyser** showing the real
+signal, with **input and output meters** down the sides, so you EQ against what is
+actually playing.
+
+The EQ shows a compact editor right in the FX slot for quick moves, and that same
+editor **expands into a larger, resizable popout** for detailed work, giving the
+curve, spectrum, and every band room to breathe without leaving the effect.
+
+**Key controls:** Mix, Model (Clean / Console / Passive), Tilt, Drive, Variance,
+and per band: Type (Bell / Low shelf / High shelf / High-pass / Low-pass / Notch),
+Frequency, Gain, Q, Channel (Stereo / Mid / Side), On.
 
 ---
 

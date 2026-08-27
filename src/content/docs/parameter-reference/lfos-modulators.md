@@ -68,3 +68,19 @@ See [Envelope follower](/modulation/env-follower/).
 | Release | How fast the follower falls as the input quietens: shorter tracks tightly, longer sustains the level. | ms |
 | Sense | Input drive into the follower: raise it so quieter signals still move the follower fully. | 0 to 100 % |
 | Mode | How the follower measures level: Peak reacts to instantaneous peaks (snappier); RMS tracks average loudness (smoother). | Peak / RMS |
+
+## Stutter (1 to 4)
+
+Four independent tempo-synced burst-gate modulation sources. See
+[Stutter](/modulation/stutter/). Each source has the same controls; Depth 0 (the
+default) is a no-op.
+
+| Control | What it does | Range / values |
+|---------|--------------|----------------|
+| Rate | Tempo division of the gate's slices: sets how fast the stutter chops. | note division |
+| Shape | Slice edge, from a hard square (abrupt on/off) to a soft raised-cosine (smooth fade). | 0 (hard) to 100 % (soft) |
+| Depth | How far the gate closes: 0 never closes (no-op), full closes completely. | 0 = off to 100 % |
+| Ratchet | Accelerates the subdivision across each window, packing slices tighter toward the end. | 0 to 100 % |
+| Chance | Per-slice fire probability: below 100 % some slices skip at random, thinning the pattern. | 0 to 100 % |
+| Chance Rarity | Rarity divider on Chance (like the mixer odds chip): scales firing odds down toward 1-in-100,000. | x1 / 1:100 / 1:1k / 1:10k / 1:100k |
+| Trig | How the window is triggered: Free runs continuously, Note restarts on each key, One-Shot fires once. | Free / Note / One-Shot |

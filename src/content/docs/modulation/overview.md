@@ -33,6 +33,8 @@ The modulation system has three parts:
   pressure and slide, four macro knobs, and eight learnable MIDI CC inputs.
 - **Arp lanes**: the arpeggiator exposes its step position, velocity accent, and gate as
   sources, so the arp can modulate anything it touches.
+- The [Stutter sources](/modulation/stutter/): four tempo-synced burst-gates you route to
+  chop, gate, or re-articulate a sound rhythmically, described on their own page.
 
 **Destinations** are the controls that respond to modulation. The [modulation
 matrix](/modulation/matrix/) lists dozens of them across every section:

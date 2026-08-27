@@ -83,6 +83,7 @@ export default defineConfig({
             { label: 'Modulators overview', link: '/modulation/overview/' },
             { label: 'LFOs', link: '/modulation/lfos/' },
             { label: 'Envelope follower', link: '/modulation/env-follower/' },
+            { label: 'Stutter', link: '/modulation/stutter/' },
             { label: 'The modulation matrix', link: '/modulation/matrix/' },
             { label: 'Probability', link: '/modulation/probability/' },
           ],

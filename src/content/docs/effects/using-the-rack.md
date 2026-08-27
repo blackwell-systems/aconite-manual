@@ -77,6 +77,30 @@ without affecting the dry path), reverb throws (the dry voice stays up front whi
 copy blooms into the tail), and blended saturation (tape warmth folded in
 underneath, not replacing the sound).
 
+## No-knob effects: the display is the control
+
+Several effects in the rack have **no rows of knobs**. Instead the visualization
+*is* the control surface: you edit the curve or graph directly, and the picture you
+are dragging is exactly what the DSP does.
+
+- **Parametric EQ** — drag the response curve; each node is a band.
+- **Transient designer** — draw the attack/sustain shaping per frequency.
+- **Bit-crusher** — grab the crush band on a spectrum rail, watch the staircase bite.
+- **Stereo imager** — drag the goniometer's rails for width and balance.
+- **Reverb** — shape the [amount canvas](/effects/effect-by-effect/#reverb): how much
+  reverb each frequency band gets.
+
+Because the on-screen shape holds the parameter values, these effects round-trip
+exactly with the patch, and there is nothing to "read off a knob" that the display
+isn't already showing you.
+
+**The pop-out corner button.** The no-knob editors (and the scope and sequencer
+elsewhere in Aconite) carry a small **glyph in a corner** that pops the editor out
+into a larger, resizable window. Use it when you want the curve, spectrum, and every
+control room to breathe: the popout is the same editor at a bigger scale, bound to
+the same live parameters, so anything you change there changes in the compact slot
+too. It appears on the EQ, the reverb, the scope, and the sequencer.
+
 ## FX modulation
 
 Effect mix levels and key parameters are modulation destinations in Aconite's bus

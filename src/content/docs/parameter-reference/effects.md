@@ -102,14 +102,18 @@ Every effect exposes these. Individual effect tables below omit them.
 
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Algorithm | Reverb space model: Plate is dense and bright, Room is short and tight, Hall is long with wide early reflections. | Plate / Room / Hall |
+| Algo | Reverb space model: Plate is dense and bright, Room is short and tight, Hall is long with wide early reflections. | Plate / Room / Hall |
+| Amount canvas | The editable per-band DEPTH curve: how much reverb each frequency band gets (down = dry, up = blooms into the tail). The tail length is unchanged. | per band, split into 1–5 bands |
+| Band count | How many depth bands the canvas is split into; drag the crossovers to set the band edges. | 1 to 5 |
+| Band modulation | Per-band movement: each depth band can drift gently over time for a breathing swirl on just those frequencies. | per band, 0 = static |
 | Decay | Tail length: how long the reverb rings out (the top extends toward a near-frozen tail). | 0 to 100 % |
-| Damping | How fast the highs die relative to the lows, from bright and glassy to dark and soft. | 0 to 100 % |
-| Tone | Brightness of the reverb input, rolling off the highs before the tank (Plate only). | 0 to 100 % |
+| Damp | How fast the highs die relative to the lows, from bright and glassy to dark and soft. | 0 to 100 % |
+| Tone | Brightness of the reverb input, rolling off the highs before the tank. | 0 to 100 % |
 | Size | Scales the whole space, from a small tight room up to a large cavernous hall. | small to large |
-| Pre-Delay | A gap of dry signal before the reverb starts, pushing the tail back off the source. | ms |
-| Mod Depth | Slow pitch modulation of the tail, smearing metallic ringing into a lusher decay (Room and Hall). | 0 to 100 % |
-| Er Level | Level of the early reflections versus the diffuse tail, adding room definition (Hall only). | 0 to 100 % |
+| Pre | Pre-delay: a gap of dry signal before the reverb starts, pushing the tail back off the source. | ms |
+| Move | Global rate of the per-band modulation and early-reflection wander. | ~0.1 to 5 Hz |
+| ER | Early-reflection level versus the diffuse tail, adding room definition. In the popout: Model / Diffuse / Level / Pre. | 0 to 100 % |
+| Mix | Wet/dry blend of the reverb against the original. | 0 to 100 % |
 
 ## Tape
 
@@ -133,9 +137,12 @@ Every effect exposes these. Individual effect tables below omit them.
 | Drive | Input gain pushed into the clipper: low is a gentle warmth, high slams the stage into hard saturation. | 0 to 100 % |
 | Mode | Clipper archetype. | Tube / Transistor / Diode / Fuzz / Octave |
 | Tone | Post-clip low-pass taming the fizz: down darkens and smooths, up leaves it bright and open. | 0 to 100 % |
-| Bias | Waveshaping asymmetry: centre is symmetric (odd harmonics); moving away adds even-harmonic, tube-like warmth. | 0 to 100 %, centre neutral |
+| Bias | Waveshaping asymmetry: centre is symmetric (odd harmonics); moving away adds even-harmonic, tube-like warmth (any mode). | 0 to 100 %, centre neutral |
+| Symmetry | Diode up-vs-down clipping asymmetry (its two-up-one-down knee): a distinct asymmetry from Bias that shapes the Diode grit. Diode mode. | 0 to 100 %, centre neutral |
 | Sag | Emulated power-supply sag: the stage breathes and compresses under loud transients, softening attacks. | 0 to 100 % |
+| Starve | Fuzz gate/starve: chokes and spits the decaying tail (the Fuzz-Face splutter). Fuzz mode. | 0 = off to 100 % |
 | Output | Output makeup gain after the clipper (unity at centre): compensate for the level change heavy drive introduces. | 0 to 200 % |
+| Mix | Wet/dry blend of the distortion against the original (0 is a clean passthrough). | 0 to 100 % |
 
 ## Bit-crusher
 
@@ -143,8 +150,13 @@ Every effect exposes these. Individual effect tables below omit them.
 |---------|--------------|----------------|
 | Bits | Bit depth of the quantizer: high is clean, lower steps quantize the signal coarsely for gritty digital distortion. | 1 to 16 |
 | Rate | Sample-rate reduction: holds each sample longer to fake a lower rate, folding aliasing back in (fully up is transparent). | 0 to 100 % |
-| Tone | A gentle post low-pass taming the harsh aliasing and quantization fizz (fully up is off). | 0 to 100 % |
-| Dither | Adds triangular dither, trading the correlated buzz of raw bit-reduction for a smoother, noisier grain. | Off / On |
+| Crush Band Lo | Low edge of the crushed band: everything below this frequency passes through clean. Fully down crushes from the sub up. | 0 Hz to 22 kHz |
+| Crush Band Hi | High edge of the crushed band: everything above this frequency passes through clean. Fully up crushes all the way to the top. | 0 Hz to 22 kHz |
+| Jitter | Perturbs the resample clock: 0 is a perfectly periodic, cleanly digital alias set, higher is a grittier, less-periodic vintage-sampler character. | 0 to 100 % |
+| Filter | Anti-imaging low-pass relative to the crush. Post is a gentle de-imaging roll-off after; Pre is a steeper roll-off before (alias-free-below-rate); Off removes it. Corner tracks Tone. | Post / Pre / Off |
+| Quant | How the quantizer straddles zero. Mid-tread keeps a code at zero so silence stays silent; Mid-riser centres across zero for a hard one-bit square. | Mid-tread / Mid-riser |
+| Tone | A gentle low-pass taming the harsh aliasing and quantization fizz (fully up is off): sets the Filter corner. | 0 to 100 % |
+| Dither | Shapes the quantization noise floor. Off keeps the raw grit; TPDF adds triangular dither for a smoother, noisier grain; Shaped pushes the noise up out of the mids. | Off / TPDF / Shaped |
 
 ## Compressor
 
@@ -162,28 +174,40 @@ Every effect exposes these. Individual effect tables below omit them.
 | Drive | Drives the waveshaper in the gain path harder for more harmonic dirt (Grit mode only). | 0 to 100 % |
 | Tone | Tilts the brightness of the Grit-mode saturation around a mid pivot (Grit mode only). | 0 to 100 %, centre flat |
 
-## Transient shaper
+## Transient designer
 
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Attack | Reshapes the onset without a threshold: positive makes hits punchier, negative softens them (centre is neutral). | signed, centre neutral |
-| Sustain | Reshapes the body and tail without a threshold: positive lengthens and lifts, negative tightens and dries (centre is neutral). | signed, centre neutral |
+| Mode | Shaping scope: Single is one broadband attack/sustain pair, Multi shapes low/mid/high bands independently, Curve draws the attack and sustain per frequency across three bands. | Single / Multi / Curve |
+| Attack | Reshapes the onset without a threshold: positive makes hits punchier, negative softens them (centre is neutral). Single / Multi modes. | signed, centre neutral |
+| Sustain | Reshapes the body and tail without a threshold: positive lengthens and lifts, negative tightens and dries (centre is neutral). Single / Multi modes. | signed, centre neutral |
+| Transient curve | Per-band onset shaping in Curve mode: drag each band's node to punch or soften that frequency's attack (LOW / MID / HIGH). Nodes are movable in frequency. | per band, centre neutral |
+| Sustain curve | Per-band body/tail shaping in Curve mode: drag each band's node to lift or tighten that frequency's sustain (LOW / MID / HIGH). Nodes are movable in frequency. | per band, centre neutral |
+| Band frequency | The three curve-node centre frequencies (shared by the Transient and Sustain curves): drag a node left/right to set which region it shapes. Curve mode. | Hz per band |
+| Phase on/off | Per-phase mute dot in each phase panel: silence just the attack or just the sustain shaping without deleting its curve. | on / off (both on = default) |
+| Speed | Ballistics: snappier catches sharp onsets, smoother suits sustained or dense material and avoids grit. | fast to smooth |
+| Pump | Ducks the body just after each onset for punch without raising level. | 0 = off, up |
+| Soft-clip | Gentle output soft-clip to tame the peak rise from an attack boost; off leaves the signal untouched. | 0 = off to 100 % |
+| Mix | Wet/dry blend of the shaped signal against the original. | 0 to 100 % |
 | Output | Output makeup gain on the shaped signal (unity at centre). | 0 to 200 % |
 
 ## EQ
 
+Six bands, each a full type-selectable filter. The controls below apply per band.
+
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Model | EQ voicing: Clean is transparent, Console adds desk-style colour, Passive adds the classic passive tube-EQ curve interaction. | Clean / Console / Passive |
-| Low Freq | Corner frequency of the low shelf. | Hz |
-| Low Gain | Boost or cut of the low shelf. | plus or minus dB |
-| Mid Freq | Centre frequency of the sweepable mid bell. | Hz |
-| Mid Gain | Boost or cut at the mid bell's centre. | plus or minus dB |
-| Mid Q | Width of the mid bell: low Q is broad, high Q is a narrow, surgical notch or boost. | narrow to broad |
-| High Freq | Corner frequency of the high shelf. | Hz |
-| High Gain | Boost or cut of the high shelf. | plus or minus dB |
+| Model | EQ voicing, with analog-accurate top-octave response: Clean is transparent (the exact reference), Console adds desk-style colour, Passive evokes the classic passive program-EQ boost/dip interaction (the most coloured). | Clean / Console / Passive |
 | Tilt | Tilts the whole spectrum around a centre pivot in one move: negative darkens, positive brightens. | signed |
-| Channel | Which part of the stereo image each band affects (per band: Low, Mid, High). | Stereo / Mid / Side |
+| Drive | Gentle saturation whose character follows the Model (Clean adds none, Console subtle, Passive the most); saturates per band. Default off. | 0 = off to 100 % |
+| Variance | Tiny static left/right component tolerance, the channel-to-channel drift of a real analog pair. Default off, deliberately subtle. | 0 = off to 100 % |
+| Type | This band's filter shape. Gain is inert on High-pass, Low-pass, and Notch. | Bell / Low shelf / High shelf / High-pass / Low-pass / Notch |
+| Freq | Centre or corner frequency of the band. | Hz |
+| Gain | Boost or cut of the band (Bell and shelves). | plus or minus dB |
+| Q | Bandwidth (bells / notch) or slope (shelves / pass filters): low is broad, high is narrow or steep. | narrow to broad |
+| Channel | Which part of the stereo image this band affects. | Stereo / Mid / Side |
+| On | Enables the band; a band left off (or flat) is a true bypass. | on / off |
+| Mix | Wet/dry blend of the EQ against the original. | 0 to 100 % |
 
 ## Stereo imager
 

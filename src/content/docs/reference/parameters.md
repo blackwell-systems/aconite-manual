@@ -267,6 +267,23 @@ Performer. See [LFOs](/modulation/lfos/) and the modulation
 | Rate | Cycle speed | Free or Sync |
 | XFade | Ramp between step endings and starts | 0–100 % |
 
+### Stutter (1–4)
+
+Four tempo-synced burst-gate sources. See [Stutter](/modulation/stutter/).
+
+| Control | What it does | Range / notes |
+|---------|-------------|---------------|
+| Rate | Slice tempo division | note division |
+| Shape | Slice edge (hard square ↔ soft) | 0–100 % |
+| Depth | How far the gate closes (0 = no-op) | 0–100 % |
+| Ratchet | Accelerate the subdivision across the window | 0–100 % |
+| Chance | Per-slice fire probability | 0–100 % |
+| Chance Rarity | Rarity divider on Chance | x1 / 1:100 / 1:1k / 1:10k / 1:100k |
+| Trig | Window trigger | Free / Note / One-Shot |
+
+Routed to **Output Gate** (chop the whole output) or **Stutter Retrig** (re-articulate
+the sounding voices), or any other matrix destination.
+
 ---
 
 ## Modulation matrix
@@ -380,11 +397,11 @@ a **Mix** (dry/wet) and can run as an **Insert** or **Send**. See
 | Phaser | Mix, Rate, Depth, Feedback, Stages (2/4/6/8), Width, Sync |
 | Delay | Mix, Time, Feedback, Tone, Spread, Ping-Pong, Character (Clean / Tape / BBD), Sync |
 | Multi-tap | Mix, Taps (1–6), per-tap Time / Level / Pan / EQ, Feedback, Tone |
-| Reverb | Algorithm (Plate / Room / Hall), Mix, Size, Decay, Damp, Pre-Delay, Tone, Mod Depth, Er Level |
+| Reverb | Algo (Plate / Room / Hall), amount canvas (per-band depth, 1–5 bands, per-band modulation), Mix, Size, Decay, Damp, Pre, Tone, Move, ER |
 | Tape | Mix, Drive, Speed (7.5 / 15 / 30 ips), Character, Bump, Bias, Wow, Hiss, Reproduce EQ, Machine profile, Engine (Clean / Authentic) |
-| Distortion | Drive, Mode (Tube / Transistor / Diode / Fuzz / Octave), Tone, Bias, Sag, Output, Mix |
-| Bit-crusher | Mix, Bits (1–16), Rate, Dither, Tone |
+| Distortion | Drive, Mode (Tube / Transistor / Diode / Fuzz / Octave), Tone, Bias, Symmetry (Diode), Sag, Starve (Fuzz), Output, Mix |
+| Bit-crusher | Mix, Bits (1–16), Rate, Crush Band (Lo / Hi), Jitter, Filter (Post / Pre / Off), Quant (Mid-tread / Mid-riser), Dither (Off / TPDF / Shaped), Tone |
 | Compressor | Mix, Mode (VCA / FET / Opto / Grit), Threshold, Ratio, Attack, Release, Knee, Makeup, Drive, Tone, Amount |
-| Transient | Mix, Attack, Sustain, Output |
-| EQ | Mix, Model (Clean / Console / Passive), Low (freq / gain), Mid (freq / gain / Q), High (freq / gain), Tilt, per-band channel (Stereo / Mid / Side) |
+| Transient designer | Mode (Single / Multi / Curve), Attack, Sustain, per-band Transient / Sustain curve with movable band frequency + per-phase on/off (Curve mode, 3 bands LOW / MID / HIGH), Speed, Pump, soft-clip, Mix, Output |
+| EQ | Mix, Model (Clean / Console / Passive), Tilt, Drive, Variance, and per band (×6): Type (Bell / Low shelf / High shelf / High-pass / Low-pass / Notch), Freq, Gain, Q, Channel (Stereo / Mid / Side), On |
 | Stereo imager | Width, Balance, Mono< |
