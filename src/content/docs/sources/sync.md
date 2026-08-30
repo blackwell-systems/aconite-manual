@@ -127,8 +127,8 @@ LFO or envelope.
 Sync needs an oscillator with a running cycle to reset, so it works on the six
 **phase-based** models:
 
-- **Standard**, **Moog**, **SuperSaw** (the whole ensemble resets together),
-  **Juno**, **Wavetable** (a full sync source *and* target), and **Chip** — both
+- **Standard**, **Analog**, **SuperSaw** (the whole ensemble resets together),
+  **DCO**, **Wavetable** (a full sync source *and* target), and **Chip** — both
   the NES 2A03 (its pulse and triangle voices; the noise voice has no pitch to
   sync) and the C64 SID.
 

@@ -11,7 +11,7 @@ For the full guide see [Oscillators](/sources/oscillators/).
 
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Type | Oscillator model and waveform in one: picks the synthesis engine (Analog ladder-style, Unison super-saw, the authentic Juno DCO, Wavetable, Additive, Acoustic, String, Modal, Kick, Chip) and the wave it plays. 20 types in all. | Sine; Saw (Standard, Analog, Unison, DCO); Square and Triangle (Standard, Analog, Unison); Shark's-tooth (Standard, Analog); Wavetable; Additive; Acoustic; String; Modal; Kick; Chip |
+| Type | Oscillator model and waveform in one: picks the synthesis engine (Analog ladder-style, Unison super-saw, the classic DCO, Wavetable, Additive, Acoustic, String, Modal, Kick, Chip) and the wave it plays. 20 types in all. | Sine; Saw (Standard, Analog, Unison, DCO); Square and Triangle (Standard, Analog, Unison); Shark's-tooth (Standard, Analog); Wavetable; Additive; Acoustic; String; Modal; Kick; Chip |
 | Octave | Coarse pitch in octaves. | -4 to +4 oct |
 | Coarse | Coarse pitch in semitones. | -24 to +24 st |
 | Detune | Fine pitch offset. | -50 to +50 cents |
@@ -72,15 +72,15 @@ See [Sub oscillator and noise](/sources/sub-noise/).
 
 ## DCO model (Saw (DCO))
 
-Visible when the Saw (DCO) type is selected. The authentic Roland Juno-106 DCO: one
+Visible when the Saw (DCO) type is selected. A classic DCO voice: one
 phase-locked digital core mixing a saw, a PWM pulse, and a sub-square. The three
 level knobs form a concentric Saw / Pulse / Sub knob and are each a mod-matrix
-destination (Juno Saw / Juno Pulse / Juno Sub). Pulse Width and PWM Depth (above)
+destination (DCO Saw / DCO Pulse / DCO Sub). Pulse Width and PWM Depth (above)
 shape the pulse source. See [Oscillators](/sources/oscillators/).
 
 | Control | What it does | Range / values |
 |---------|--------------|----------------|
-| Saw | Level of the sawtooth source, the Juno backbone. | 0 to 100 % (default 100 %) |
+| Saw | Level of the sawtooth source, the DCO backbone. | 0 to 100 % (default 100 %) |
 | Pulse | Level of the PWM pulse source (its width and sweep come from Pulse Width / PWM Depth). | 0 to 100 % (default 0) |
 | Sub | Level of the sub-square, one octave below the note. | 0 to 100 % (default 0) |
 

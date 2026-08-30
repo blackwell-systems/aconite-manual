@@ -88,7 +88,7 @@ like resonance and envelope times. The terminology appears in some mod-matrix co
 
 **DCO**: digitally controlled oscillator. In Aconite's oscillator menu, the DCO model voices
 a saw, square, or triangle through a light digital-analog character: the clean-but-alive tone of
-a Juno-style DCO. See [Oscillators](/sources/oscillators/).
+a classic DCO. See [Oscillators](/sources/oscillators/).
 
 **Decay**: the second stage of an ADSR envelope: the time the level takes to fall from the
 peak to the Sustain level, after the Attack stage is complete. See *ADSR*.

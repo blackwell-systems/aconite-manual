@@ -69,8 +69,8 @@ sounds that need both warmth and edge.
 
 **Sine** is the only base wave without model variants. **Shark's-tooth** supports
 **Standard** and **Analog**. **Square** and **Triangle** each support the **Analog**
-and **Unison** models. **Saw** supports those two plus the **DCO** (the authentic
-Juno voice, below), which lives only on the saw as its single **Saw (DCO)** entry.
+and **Unison** models. **Saw** supports those two plus the **DCO** (the classic
+DCO voice, below), which lives only on the saw as its single **Saw (DCO)** entry.
 
 ### Models
 
@@ -85,27 +85,27 @@ supersaw or super-square. Use **Detune** to open the fan; use **Mix** to balance
 the centre tone against the outer voices. This model makes one oscillator sound
 like an ensemble on its own.
 
-**DCO** (Saw (DCO)): the authentic Roland Juno-106 DCO, and the one model that is
-more than a character layer. A real Juno has no wave selector and no triangle, so
+**DCO** (Saw (DCO)): a classic DCO voice, and the one model that is
+more than a character layer. The classic DCO has no wave selector and no triangle, so
 this is a single **Saw (DCO)** entry rather than a family across the base waves.
 Instead of picking one wave, the DCO **mixes three phase-locked sources off one
 rock-solid digital core**: a **sawtooth**, a **PWM pulse**, and a **sub-square one
 octave down**. Three level controls set the blend, a concentric **Saw / Pulse /
 Sub** knob:
 
-- **Saw**: the bright ramp, the classic Juno backbone.
+- **Saw**: the bright ramp, the DCO backbone.
 - **Pulse**: a pulse wave whose duty you set with the oscillator's **Pulse Width**
   and sweep with **PWM Depth** (on the DCO, pulse width always applies).
 - **Sub**: a square one octave below the note, for weight and body.
 
 Out of the box the mix is saw only (Saw 1, Pulse 0, Sub 0), so Saw (DCO) sounds
 like a clean, rock-steady saw until you bring in pulse or sub. Blend all three for
-the full, unmistakable Juno tone. The DCO's pitch barely drifts, the way a real
+the full, unmistakable DCO tone. The DCO's pitch barely drifts, the way a real
 digitally-clocked oscillator holds tuning, with a fixed high-pass and a light analog
 rounding for life. All three level knobs are
-[mod-matrix](/modulation/matrix/) destinations (**Juno Saw**, **Juno Pulse**,
-**Juno Sub**), so you can sweep the blend under an LFO or envelope. Good for clean
-leads, arpeggios, lush pads, and anything Juno-flavoured.
+[mod-matrix](/modulation/matrix/) destinations (**DCO Saw**, **DCO Pulse**,
+**DCO Sub**), so you can sweep the blend under an LFO or envelope. Good for clean
+leads, arpeggios, lush pads, and anything DCO-flavoured.
 
 ### Soften
 
@@ -131,7 +131,7 @@ and layer the modelled version on a different oscillator.
 :::tip
 You can layer several models across the three oscillators. For example: one Standard
 saw with **Soften** raised for warmth on Osc 1, one Unison saw for width on Osc 2, and
-a Saw (DCO) for a clean, Juno-flavoured centre on Osc 3, then blend them to taste in the
+a Saw (DCO) for a clean, DCO-flavoured centre on Osc 3, then blend them to taste in the
 [mixer](/sources/mixer/).
 :::
 

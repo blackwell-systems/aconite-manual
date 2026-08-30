@@ -31,6 +31,10 @@ Every effect exposes these. Individual effect tables below omit them.
 | Width | Stereo spread of the effect: narrows toward mono at zero, widens as you raise it. | 0 to 100 % |
 | Tone | Brightness of the wet voice via the reconstruction low-pass (inert on the Clean model). | 0 to 100 % |
 | Sync | Free runs the modulation at the Rate knob's Hz; Sync locks it to the host tempo (modern models only). | Free / Sync |
+| Band Lo | Low edge of the chorused band: everything below passes through dry. Fully down choruses from the sub up. | 20 Hz to 20 kHz |
+| Band Hi | High edge of the chorused band: everything above passes through dry. Fully up choruses to the top. | 20 Hz to 20 kHz |
+| Band Slope (EDGE) | How sharply the chorused band's edges fall off. Steeper confines the chorus tightly to the band; gentler bleeds past the edges. Active only when the band is scoped. | Gentle (6 dB/oct) / Medium (12 dB/oct) / Steep (24 dB/oct, default) |
+| Low Protect | Keeps the bass clean of the chorus: only the range above the crossover is modulated (drag the edge to set it, or switch off). | Off / On + crossover Hz |
 
 ## Phaser
 
@@ -42,6 +46,10 @@ Every effect exposes these. Individual effect tables below omit them.
 | Stages | Number of all-pass stages, setting how many notches sweep (more is deeper, more resonant). | 2 / 4 / 6 / 8 |
 | Width | Offsets the left and right LFO phase, spreading the phasing across the stereo field. | 0 to 100 % |
 | Sync | Free runs the sweep at the Rate knob's Hz; Sync locks it to the host tempo. | Free / Sync |
+| Band Lo | Low edge of the swept band: everything below passes through unswept. Fully down sweeps from the sub up. | 20 Hz to 20 kHz |
+| Band Hi | High edge of the swept band: everything above passes through unswept. Fully up sweeps to the top. | 20 Hz to 20 kHz |
+| Band Slope (EDGE) | How sharply the swept band's edges fall off. Steeper confines the sweep tightly to the band; gentler bleeds past the edges. Active only when the band is scoped. | Gentle (6 dB/oct) / Medium (12 dB/oct) / Steep (24 dB/oct, default) |
+| Low Protect | Holds the low end clear of the moving notches: only the range above the crossover is swept (drag the edge to set it, or switch off). | Off / On + crossover Hz |
 
 ## Delay
 
@@ -106,6 +114,8 @@ Every effect exposes these. Individual effect tables below omit them.
 | Amount canvas | The editable per-band DEPTH curve: how much reverb each frequency band gets (down = dry, up = blooms into the tail). The tail length is unchanged. | per band, split into 1–5 bands |
 | Band count | How many depth bands the canvas is split into; drag the crossovers to set the band edges. | 1 to 5 |
 | Band modulation | Per-band movement: each depth band can drift gently over time for a breathing swirl on just those frequencies. | per band, 0 = static |
+| Band Solo / Mute | Per-band audition (in the popout): Solo hears just that band's wet depth (rest go dry), Mute drops a band. | per band, off by default |
+| Low Protect | Holds the bass out of the tail so a big wash never muddies the low end (click the padlock to toggle, drag the edge to set it). | Off / On + crossover Hz |
 | Decay | Tail length: how long the reverb rings out (the top extends toward a near-frozen tail). | 0 to 100 % |
 | Damp | How fast the highs die relative to the lows, from bright and glassy to dark and soft. | 0 to 100 % |
 | Tone | Brightness of the reverb input, rolling off the highs before the tank. | 0 to 100 % |
@@ -143,6 +153,14 @@ Every effect exposes these. Individual effect tables below omit them.
 | Starve | Fuzz gate/starve: chokes and spits the decaying tail (the Fuzz-Face splutter). Fuzz mode. | 0 = off to 100 % |
 | Output | Output makeup gain after the clipper (unity at centre): compensate for the level change heavy drive introduces. | 0 to 200 % |
 | Mix | Wet/dry blend of the distortion against the original (0 is a clean passthrough). | 0 to 100 % |
+| Bands | Splits the signal into independently-driven frequency bands (phase-coherent crossovers, flat sum); 1 is the single-band unit. | 1 to 5 |
+| Band Type | Each band's own clipper archetype. | Tube / Transistor / Diode / Fuzz / Octave (per band) |
+| Band Drive | Each band's own drive amount. | 0 to 100 % (per band) |
+| Band Freq | Each band's crossover frequency. | Hz (per band) |
+| Band Solo / Mute / Trim | Audition and level per band: Solo hears just one band, Mute drops it, Trim sets its output level. | per band |
+| Amount | Global macro that scales every band's drive together. | 0 to 100 % |
+| Protect Lows | Sums the lowest band clean and in parallel so heavy distortion never muddies the bass. | Off / On |
+| Band Gate | Per-band pre-clip noise gate (Threshold + Range, keyed off that band's content), with shared Attack / Hold / Release. | per band, off by default |
 
 ## Bit-crusher
 
@@ -207,6 +225,8 @@ Six bands, each a full type-selectable filter. The controls below apply per band
 | Q | Bandwidth (bells / notch) or slope (shelves / pass filters): low is broad, high is narrow or steep. | narrow to broad |
 | Channel | Which part of the stereo image this band affects. | Stereo / Mid / Side |
 | On | Enables the band; a band left off (or flat) is a true bypass. | on / off |
+| Monitor | Solo-listens this band (a headphone): while any band is monitored the EQ outputs only the monitored bands' filtered signal, so you audition exactly what a band does. Multiple monitors sum. | on / off (off default) |
+| Mute | Drops this band from the summed response, like a per-band Off, without changing its settings. | on / off (off default) |
 | Mix | Wet/dry blend of the EQ against the original. | 0 to 100 % |
 
 ## Stereo imager

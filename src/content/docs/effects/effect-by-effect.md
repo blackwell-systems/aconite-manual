@@ -29,16 +29,41 @@ only what suits it: there is no clutter from knobs that don't apply.
 saturation and a warm reconstruction low-pass give repeats a gentle, slightly
 rounded quality. **BBD I+II** layers both. **Ensemble** is a rich, multi-voice
 string-section style based on classic ensemble chips. **Spatial** widens the image
-without obvious pitch modulation. **Compact** gives you a four-way **Dim Mode**
-selector that steps through tonal and depth presets for quick, decisive choices.
-**Clean** is a transparent, pristine chorus. **Flanger** uses a short delay line for
-a metallic, resonant comb sweep; feedback sharpens it to a hard jet effect.
+without obvious pitch modulation, and gives you a four-way **Dim Mode** selector that
+steps through tonal and depth presets for quick, decisive choices. **Compact** is a
+classic single-line chorus with its own Rate and Depth. **Clean** is a transparent,
+pristine chorus. **Flanger** uses a short delay line for a metallic, resonant comb
+sweep; feedback sharpens it to a hard jet effect.
 
 Both Clean and Flanger add a **Feedback** knob. All models support tempo sync via a
 **Sync** toggle and **Division** selector.
 
+The chorus slot is a **direct-manipulation** editor rather than a bank of knobs (the
+same house style as the EQ and reverb). Its hero draws the chorus's own motion, and it
+is **model-aware**: the animated wave follows the selected model's LFO shape, its
+opposed-versus-shared phase, and how many voices it runs, so you see the character of
+the model you picked. Below the hero, a **comb band-rail** runs over a live spectrum of
+the real signal passing through, so you shape against what is actually playing.
+
+A **Band** window (drag the rail's edges) scopes the chorus to a frequency range:
+everything below the low edge and above the high edge stays dry, and only the band
+between them is chorused, so you can shimmer the highs while the low mids stay solid.
+Open it fully and the whole signal is chorused as before. It is the same **Band** scope
+the phaser and bit-crusher carry.
+
+When the Band is scoped, an **EDGE** chip sets how sharply its walls fall off: **Gentle**
+(6 dB per octave), **Medium** (12 dB per octave), or **Steep** (24 dB per octave, the
+default). Steep confines the chorus tightly to the band; Gentle lets it bleed softly past
+the edges. The picture matches the sound: the comb fades at the band edges by exactly how
+much the chorus reaches there. The chip lights only while the band is scoped.
+
+A **Low Protect** crossover (on by default) keeps the bass out of the chorus so the
+low end stays solid and defined while the modulation works above it: drag its edge to
+set the frequency, or switch it off to modulate the whole range.
+
 **Key controls:** Model, Mix, Width, Tone, Rate, Depth, Feedback (Clean / Flanger),
-Dim Mode 1–4 (Compact), Sync + Division.
+Dim Mode 1 to 4 (Spatial), Sync + Division, Band (low / high edge), Band Slope / EDGE
+(Gentle / Medium / Steep), Low Protect.
 
 ---
 
@@ -57,8 +82,24 @@ number of all-pass sections (2, 4, 6, or 8): more stages mean more notch pairs a
 a deeper, more complex sweep character. **Width** applies a per-channel LFO phase
 offset to open the stereo image.
 
+A **Band** window scopes the sweep to a frequency range: drag its edges (they ride as a
+full-height overlay on the notch-comb) to sweep only the mids, say, while the extremes
+stay clean. Open it fully and the notches sweep the whole spectrum as before. It is the
+same **Band** scope the chorus and bit-crusher carry.
+
+As on the chorus, an **EDGE** chip sets how sharply the scoped band's walls fall off:
+**Gentle** (6 dB per octave), **Medium** (12 dB per octave), or **Steep** (24 dB per
+octave, the default). The notch-comb fades at the band edges by how far the sweep actually
+reaches there, so the display matches the sound. The chip lights only while the band is
+scoped.
+
+A **Low Protect** crossover (on by default) holds the low end clear of the moving
+notches, so the sweep colours the mids and top while the bass stays clean: drag its
+edge to set the frequency, or switch it off to sweep the full range.
+
 **Key controls:** Mix, Rate, Depth, Feedback, Stages (2 / 4 / 6 / 8), Width,
-Sync + Division.
+Sync + Division, Band (low / high edge), Band Slope / EDGE (Gentle / Medium / Steep),
+Low Protect.
 
 ---
 
@@ -160,6 +201,12 @@ spectrum** so you shape against what is actually playing.
   it up and that band's reverb send drifts gently over time (a slow, breathing
   swirl on just the highs, say, while the body stays still). A global **Move** rate
   sets how fast that movement runs.
+- **Solo and mute a band.** Each depth band has **S** and **M** chips in the popout:
+  solo one band to audition just its wet depth (the rest go dry), or mute a band to
+  drop it, so you can hear exactly what each region contributes.
+- **Low Protect.** A crossover (on by default) holds the bass out of the tail so a
+  big wash never muddies the low end. It shows as a frosted zone with a padlock on the
+  amount canvas: click the lock to toggle, drag the edge to set the frequency.
 
 **The no-knob chip macros.** Below the canvas, a row of chips holds the reverb's
 character controls with no dedicated knobs: **Mix**, **Decay**, **Damp**, **Tone**,
@@ -180,9 +227,9 @@ Aconite's [no-knob / direct-manipulation](/effects/using-the-rack/#no-knob-effec
 house style: the display *is* the control.
 
 **Key controls:** Algo (Plate / Room / Hall), amount canvas (per-band depth,
-1–5 bands via split/merge), per-band modulation, Mix, Decay, Damp, Tone, Size, Pre,
-Move, ER; popout: early-reflection Model / Diffuse / Level / Pre, space Decay /
-Size / Mix / Damp / Tone / Move / Swirl.
+1–5 bands via split/merge, per-band Solo / Mute), per-band modulation, Low Protect,
+Mix, Decay, Damp, Tone, Size, Pre, Move, ER; popout: early-reflection Model /
+Diffuse / Level / Pre, space Decay / Size / Mix / Damp / Tone / Move / Swirl.
 
 ---
 
@@ -255,12 +302,35 @@ Shared shaping controls sit alongside the mode:
 - **Starve** is the Fuzz gate: it chokes and spits the decaying tail, the Fuzz-Face
   splutter you get when a dying fuzz circuit runs out of current.
 
-The hero visualisation shows a **transfer curve** that reacts live to Drive and Bias
-settings, alongside the shaped waveform, so you can see the clipping action as well
-as hear it.
+**Multiband: split into up to five bands.** The distortion is also a **multiband**
+engine. A **Bands** control splits the signal into **one to five frequency bands**
+with phase-coherent crossovers (the bands sum flat, with no comb notches at the
+seams) and drives **each band independently**. Every band carries its own **Type**
+(Tube / Transistor / Diode / Fuzz / Octave), its own **Drive**, and its own crossover
+**frequency**, so you can keep the lows warm and clean, fuzz the mids, and bite the
+top through a diode voice, all in one patch. The shared shaping controls (Bias,
+Symmetry, Sag, Starve, Tone, Output, Mix) apply across every band. At **one band**
+(the default) it is exactly the single-band unit above.
+
+Per band you also get audition and level control: **Solo** an individual band to hear
+just its drive, **Mute** a band to drop it, and **Trim** its output level, plus a
+global **Amount** macro that scales every band's drive together. A **Protect Lows**
+option sums the lowest band clean and in parallel so heavy distortion never muddies
+the bass. Each band carries its own **noise gate** (Threshold + Range, with shared
+Attack / Hold / Release) keyed off that band's own content, so band hiss is silenced
+before the drive amplifies it.
+
+**The no-knob editor — the display is the control.** Like the reverb and EQ, the
+distortion's face is a direct-manipulation editor rather than a knob grid. A compact
+in-slot view shows an editable per-band **drive canvas** over a live **IN-vs-OUT
+spectrum** (the shaded gap between the input and the distorted output is exactly the
+harmonics the distortion adds), with a focused-band **transfer-curve** inset that
+reacts to Drive and Bias. A corner glyph pops it into a **fullscreen editor** that
+adds the character knobs, per-band Solo / Mute / Trim, the gate zone, and Output.
 
 **Key controls:** Drive, Mode (Tube / Transistor / Diode / Fuzz / Octave), Tone,
-Bias, Symmetry (Diode), Sag, Starve (Fuzz), Output, Mix.
+Bias, Symmetry (Diode), Sag, Starve (Fuzz), Output, Mix; Bands (1–5) with per-band
+Type / Drive / crossover / Solo / Mute / Trim / gate, global Amount, Protect Lows.
 
 ---
 
@@ -446,6 +516,12 @@ Per band you set **Frequency**, **Gain** (inert on the pass and notch types), **
 without touching the sides, or roll off the Side lows to firm up the low end. Each
 band has its own **On** switch, and any band left off or flat is a true bypass.
 
+Each band also has a **Monitor** (headphone) and **Mute** toggle. Monitor
+solo-listens a band: while any band is monitored the EQ outputs only the monitored
+bands' filtered signal, so you can hear exactly what a band is doing (monitor several
+and they sum). Mute drops a band from the summed response without changing its
+settings, so you can A/B a move in and out.
+
 A **Model** colours the whole EQ with **analog-accurate top-octave response** (the
 high bands track the shape of a real analog EQ rather than the "cramped" digital
 one): **Clean** is a textbook transparent response (the exact clean reference),
@@ -477,7 +553,7 @@ curve, spectrum, and every band room to breathe without leaving the effect.
 
 **Key controls:** Mix, Model (Clean / Console / Passive), Tilt, Drive, Variance,
 and per band: Type (Bell / Low shelf / High shelf / High-pass / Low-pass / Notch),
-Frequency, Gain, Q, Channel (Stereo / Mid / Side), On.
+Frequency, Gain, Q, Channel (Stereo / Mid / Side), On, Monitor, Mute.
 
 ---
 

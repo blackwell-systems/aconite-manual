@@ -89,10 +89,24 @@ are dragging is exactly what the DSP does.
 - **Stereo imager** — drag the goniometer's rails for width and balance.
 - **Reverb** — shape the [amount canvas](/effects/effect-by-effect/#reverb): how much
   reverb each frequency band gets.
+- **Distortion** — drag each band's drive on an IN-vs-OUT spectrum; the shaded gap is
+  the harmonics the distortion adds, with a live transfer curve for the focused band.
+- **Phaser** — its sweeping notch-comb is carved into the real input spectrum, so you
+  watch the notches travel across the actual sound.
+- **Chorus** — a model-aware wave hero (the animation follows the model you pick) over
+  a comb band-rail on the live spectrum.
 
 Because the on-screen shape holds the parameter values, these effects round-trip
 exactly with the patch, and there is nothing to "read off a knob" that the display
 isn't already showing you.
+
+**Band scope on the chorus, phaser, and bit-crusher.** These three share one slot
+layout with a draggable **Band** window that decides which frequencies the effect
+actually touches: everything outside the band passes through clean, only the band
+between the edges gets the effect, and the two recombine exactly, so narrowing the band
+never loses signal. On the bit-crusher and chorus the band sits on its own rail below
+the hero; on the phaser it rides as a full-height overlay on the notch-comb. Open a band
+fully and the effect works across the whole spectrum as usual.
 
 **The pop-out corner button.** The no-knob editors (and the scope and sequencer
 elsewhere in Aconite) carry a small **glyph in a corner** that pops the editor out
