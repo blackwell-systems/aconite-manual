@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: "Aconite's runtime theme system: the token model, the theme editor and browser, saving themes, and how a theme travels with a patch."
+description: "Aconite's runtime theme system: the token model, the theme editor and browser, saving themes, and how the active theme is kept separate from your presets."
 ---
 
 Aconite is fully themeable at runtime: one shared palette drives every color on
@@ -9,8 +9,8 @@ of tokens: neutral **chrome**, a **per-module accent**, and a **master tint**,
 plus the color rules that drive the frequency and lane visualizations. You can
 **build your own theme from scratch (or edit any of the bundled ones) live in the
 theme editor**, step through around 40 curated themes in the browser, save and load
-your themes as `.alkaloidtheme` files to share or collect, and the active theme travels with the
-patch and the saved project. The default look is **"Ultraviolet"**, Aconite's
+your themes as `.alkaloidtheme` files to share or collect. The active theme is your own
+setting on this computer: it stays put when you load a preset or reopen a project. The default look is **"Ultraviolet"**, Aconite's
 signature deep-violet theme.
 
 ## How colors are organized
@@ -119,19 +119,24 @@ lets you:
   small preview card.
 
 When you are happy with a theme, you can save it to a `.alkaloidtheme` file for sharing
-or archiving. The `.alkaloidtheme` format and the theme embedded in a preset are the
-same format; they are fully interchangeable. A theme you author in the editor and
-save as a file can be loaded back into any preset, and a theme carried inside a
-preset can be exported as a standalone file. You can maintain a personal theme
-library of `.alkaloidtheme` files and drop whichever one suits a project into any patch.
+or archiving. You can maintain a personal theme library of `.alkaloidtheme` files
+and switch to whichever one suits the session. To give someone your look, share the
+`.alkaloidtheme` file itself: presets do not carry a theme.
 
-## Themes travel with patches
+## Themes and presets are separate
 
-The active theme is part of your instrument's state. When you save a preset, the
-theme is saved with it; when you load that preset, its look is restored along with
-its sound. A patch you share with someone else will arrive in the same visual
-context you designed it in.
+The active theme is an app setting on your computer, not part of a patch. Aconite
+remembers it for you (it is saved automatically whenever you change it, in the
+`Aconite/` folder described in [Where your files live](/getting-started/install/#where-your-files-live))
+and opens in it every time. Presets and projects do not touch it:
 
-If you load a preset that was saved without a theme (older patches, for example),
-Aconite keeps whatever theme you currently have loaded. The default
-**"Ultraviolet"** applies only when no theme information is present at all.
+- **Saving a preset** stores the sound only, never the theme.
+- **Loading a preset** (factory or user) changes the sound and leaves your current
+  theme exactly as it is. A preset saved by an older version that still contains a
+  theme is loaded the same way: its theme is ignored.
+- **A/B compare** flips the sound only; the theme stays put.
+- **Your DAW project** saves Aconite's sound, not its look. Reopening a project
+  opens in your current theme, not whatever theme was active when it was saved.
+
+To change the look, step through themes or open the theme editor as described
+above. Until you pick a theme, Aconite uses the default **"Ultraviolet"**.

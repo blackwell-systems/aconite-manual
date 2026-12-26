@@ -66,7 +66,8 @@ You have made something. Keep it.
 2. Give it a name.
 
 It is written as your own user preset, capturing the full state exactly as you
-left it, including any drawn shapes and your current theme. Load it any time from
+left it, including any drawn shapes (your theme is not part of a preset; it stays
+as it is). Load it any time from
 the browser's **User** menu.
 
 ## Where to go next

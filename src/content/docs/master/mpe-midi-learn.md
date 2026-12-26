@@ -145,8 +145,8 @@ In practice this means:
 - Load a different preset and your hardware mappings stay exactly as they were.
   The new sound's filter cutoff is still on the knob you assigned.
 - Share a preset with someone else and they get the full patch state (every
-  parameter, every drawn shape, the current theme), but not your hardware
-  assignments.
+  parameter, every drawn shape), but not your hardware assignments (or your
+  theme, which is never part of a preset).
 - Your mappings persist across a session: save the project in your DAW and they
   come back when you reopen it, because the host session carries them separately.
 - A/B compare flips between two patch states without touching your mappings.

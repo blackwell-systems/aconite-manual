@@ -24,7 +24,6 @@ A preset is a complete snapshot of the full patch state:
 - The **path to any user wavetable** you have loaded, the reference to the file, so
   Aconite can reload it when the preset is opened. (The wavetable data itself is not
   embedded; the file needs to be present on the machine where you load the preset.)
-- Your active **colour theme**.
 - **Both scenes.** When you use the scene layer, a preset captures Scene B's full state alongside
   Scene A's — its own patch, its own effects rack, and its own sequencer/arp/chord/probability stage
   (and its own drawn shapes) — so a two-scene layer or split recalls exactly as you built it. See
@@ -33,7 +32,8 @@ A preset is a complete snapshot of the full patch state:
 When you save a preset and load it later, or share it with someone else, the sound
 is exactly as you left it, including any shapes you drew by hand. The only things
 a preset does not carry are MIDI-learn mappings (those belong to your hardware
-setup, not the sound) and authorization state. See
+setup, not the sound), your color theme (an app setting on your computer; see
+[Theming](/interface/theming/#themes-and-presets-are-separate)), and authorization state. See
 [MPE & MIDI-learn](/master/mpe-midi-learn/) for why MIDI-learn
 intentionally stays outside presets.
 
@@ -153,9 +153,9 @@ what you load is exactly what the preset's author heard. Factory presets carry
 their own drawn shapes and modulation programming, not just the default starting
 point.
 
-One thing factory presets do not carry over: **loading a factory preset leaves
-your current theme untouched.** Because themes are a personal aesthetic choice,
-the sound bank does not override your look.
+Like every preset, factory presets do not carry a theme: **loading a factory
+preset leaves your current theme untouched.** Because themes are a personal
+aesthetic choice, the sound bank does not override your look.
 
 :::tip
 The **Init** preset is always available. It resets every parameter and drawn shape
@@ -166,7 +166,7 @@ scratch.
 ## Preset metadata
 
 Presets can carry optional metadata: a **category**, free-form **tags**, an
-**author** name, and a **favorite** flag. The factory bank is fully categorised
+**author** name, and a **favorite** flag. The factory bank is fully categorized
 and tagged, so the browser can show you all the Pads or all the patches by a
 particular author.
 
@@ -199,8 +199,8 @@ just the two states switching.
 
 **What A/B does and does not carry:**
 
-A/B captures the same payload as a preset: all parameters, drawn shapes, and your
-theme. It does not carry MIDI-learn mappings (those never change on a flip, which
+A/B captures the same payload as a preset: all parameters and drawn shapes. It
+does not carry your theme (a flip never changes the look) or MIDI-learn mappings (those never change on a flip, which
 is exactly what you want: your hardware assignments stay put while you audition
 the two sounds). It also does not carry authorization state.
 
@@ -212,7 +212,8 @@ user preset to keep it permanently.
 
 When you save your DAW project, Aconite's full state is saved with it: the same
 complete snapshot a preset would capture. Reopen the project and the sound comes
-back exactly as you left it, including any drawn shapes and your current theme.
+back exactly as you left it, including any drawn shapes. The theme is not part of
+the project: Aconite opens in your current theme.
 MIDI-learn mappings come back too, through the host session rather than the preset
 format. Authorization state is per-machine and does not travel with sessions;
 see [Authorization](/getting-started/authorization/) for how to
