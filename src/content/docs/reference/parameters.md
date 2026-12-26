@@ -218,7 +218,7 @@ Env 3–6 are free. See [Envelopes](/modulation/lfos/).
 | Decay | Fall time to sustain | Time |
 | Sustain | Hold level | 0–100 % |
 | Release | Fall time after note-off | Time |
-| Model | Curve character | ADS / Analogue / Digital / Vintage / Classic |
+| Model | Curve character | ADS / Analog / Digital / Vintage / Classic |
 | Velocity | How much playing velocity scales the envelope output | 0–100 % |
 | Keytrack | How much pitch scales the envelope times | Signed % |
 | Cycle | Looping behaviour | Normal / Loop / One-shot |

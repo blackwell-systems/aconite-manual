@@ -20,7 +20,7 @@ step arrows.
   press loads immediately, so you can audition quickly while playing.
 - **Name button** (click the patch name itself): opens the **preset browser**, a
   drawer that slides out from the left half of the window with search, category and
-  tag filters, favourites, sorting, and Save. Click the name again (or press Escape,
+  tag filters, favorites, sorting, and Save. Click the name again (or press Escape,
   or click outside the drawer) to close it.
 
 The preset system, including the browser, saving, rename/duplicate, and A/B compare,

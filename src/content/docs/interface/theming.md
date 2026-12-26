@@ -9,7 +9,7 @@ of tokens: neutral **chrome**, a **per-module accent**, and a **master tint**,
 plus the color rules that drive the frequency and lane visualizations. You can
 **build your own theme from scratch (or edit any of the bundled ones) live in the
 theme editor**, step through around 40 curated themes in the browser, save and load
-your themes as `.labtheme` files to share or collect, and the active theme travels with the
+your themes as `.alkaloidtheme` files to share or collect, and the active theme travels with the
 patch and the saved project. The default look is **"Ultraviolet"**, Aconite's
 signature deep-violet theme.
 
@@ -118,12 +118,12 @@ lets you:
 - Preview your changes live: the whole synth recolors as you work, not just a
   small preview card.
 
-When you are happy with a theme, you can save it to a `.labtheme` file for sharing
-or archiving. The `.labtheme` format and the theme embedded in a preset are the
+When you are happy with a theme, you can save it to a `.alkaloidtheme` file for sharing
+or archiving. The `.alkaloidtheme` format and the theme embedded in a preset are the
 same format; they are fully interchangeable. A theme you author in the editor and
 save as a file can be loaded back into any preset, and a theme carried inside a
 preset can be exported as a standalone file. You can maintain a personal theme
-library of `.labtheme` files and drop whichever one suits a project into any patch.
+library of `.alkaloidtheme` files and drop whichever one suits a project into any patch.
 
 ## Themes travel with patches
 

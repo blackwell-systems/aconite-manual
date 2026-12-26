@@ -34,11 +34,16 @@ so updating never touches them.
 
 ## Where your files live
 
-Aconite keeps its user content in your user application-data folder, separate from
-the plugin itself:
+Aconite keeps its user content in one Alkaloid Audio folder in your user
+application-data location, separate from the plugin itself. On macOS that is
+`~/Library/Application Support/Alkaloid Audio/`; on Windows it is
+`%APPDATA%\Alkaloid Audio\`. Inside it:
 
-- **User presets** are `.synthpreset` files in Aconite's presets folder.
-- **Themes** are `.labtheme` files you save from the theme editor.
+- **User presets** are `.synthpreset` files in `Aconite/Presets/`.
+- **Settings** (Aconite's interface preferences and its active theme) live in
+  `Aconite/`.
+- **Themes** you save from the theme editor are `.alkaloidtheme` files in
+  `Themes/`, a library shared by every Alkaloid Audio product.
 
 Because these live in your user data and not inside the plugin, they survive
 updates and are easy to back up: copy the folder. See
@@ -46,7 +51,8 @@ updates and are easy to back up: copy the folder. See
 [Theming](/interface/theming/) for themes.
 
 :::note
-The exact folder path depends on your operating system and follows the standard
-user application-data location for your platform. Your DAW's plugin manager, or
-the Standalone app, will point at the same content.
+The plugin formats and the Standalone app all read the same folder, so a preset
+saved in one shows up in the others. If you used an earlier test build, its user
+presets are copied into the new folder automatically the first time Aconite runs;
+the old files are left where they were.
 :::

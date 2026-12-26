@@ -51,7 +51,7 @@ attack, decay, and release curves:
 | Model | Character |
 |-------|-----------|
 | **ADS** | Punchy three-stage: the release reuses the decay time for a snappy gate. |
-| **Analogue** | Rounded, RC-style exponential, the everyday analog default. |
+| **Analog** | Rounded, RC-style exponential, the everyday analog default. |
 | **Digital** | Near-linear, precise, and fast. |
 | **Vintage** | Linear attack into a rounded-exponential decay and release. |
 | **Classic** | Rounded-exponential attack into a linear decay and release. |

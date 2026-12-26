@@ -94,7 +94,7 @@ contour lets you do things that four knobs cannot:
   destinations that respond to specific voltage ranges.
 
 Any of the six envelopes can be in Draw mode at the same time. The amp envelope might run a
-standard Analogue-model ADSR while the filter envelope plays a three-peak shape, and Env 4
+standard Analog-model ADSR while the filter envelope plays a three-peak shape, and Env 4
 fires a one-shot drawn contour to punch a waveshaper on each note.
 
 :::tip

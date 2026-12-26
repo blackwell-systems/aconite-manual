@@ -1,12 +1,12 @@
 ---
 title: Presets & A/B
-description: The preset browser, categories, tags, favourites, the factory bank, saving and loading, and A/B compare.
+description: The preset browser, categories, tags, favorites, the factory bank, saving and loading, and A/B compare.
 ---
 
 Aconite saves everything a patch is doing in one shared format, so a saved preset
 and a host session round-trip identically. The **browser** lets you step through
 the combined factory and user lists, pick any preset directly, and save your own;
-presets carry optional **category, tags, author, and favourite** metadata; a
+presets carry optional **category, tags, author, and favorite** metadata; a
 factory bank ships bundled; and **A/B compare** lets you flip between two versions
 of a sound while you dial it in.
 
@@ -84,14 +84,14 @@ the drawer**, or click the **preset name** in the header a second time.
 
 The drawer is a full two-pane browser:
 
-- A **filter rail** down the left side: **All** and **Favourites** under Library;
+- A **filter rail** down the left side: **All** and **Favorites** under Library;
   **Factory** and **User** under Bank; the **categories** (Bass, Lead, Pad, Keys,
   Perc, Seq, FX); and the most-used **tags** as clickable chips. Each shows a count.
 - A **search box** at the top filters as you type, matching preset name, author,
   category, and tags at once.
 - A **sort** row above the results: **Name**, **Category**, or **Author**.
 - The **results list**, where each row shows the preset name, its author and
-  category, up to three tags, a **Factory** or **User** badge, and a **favourite
+  category, up to three tags, a **Factory** or **User** badge, and a **favorite
   star**. Click a row to load it; the current preset is highlighted.
 
 Along the bottom of the drawer sit the quick actions: **Save**, **Init** (load the
@@ -106,11 +106,12 @@ arrows, or when your DAW restores a saved session.
 1. Shape the sound how you want it.
 2. Click **Save** at the bottom of the browser.
 3. Fill in the details: a **name**, and optionally a **category**, **tags**
-   (comma-separated), an **author**, and a **favourite** flag.
+   (comma-separated), an **author**, and a **Favorite** flag.
 4. Confirm.
 
-The preset is written as a **.synthpreset** file to your user application-data
-presets folder. It immediately appears in the **User** list and carries the full
+The preset is written as a **.synthpreset** file to your presets folder
+(`~/Library/Application Support/Alkaloid Audio/Aconite/Presets/` on macOS,
+`%APPDATA%\Alkaloid Audio\Aconite\Presets\` on Windows). It immediately appears in the **User** list and carries the full
 patch state exactly as described above, along with the metadata you entered. That
 folder is also where you go to back up your library or copy presets to share with
 someone else; the files are portable.
@@ -127,7 +128,7 @@ someone else; the files are portable.
 - **Delete** removes the preset, behind a confirmation.
 
 Rename and delete apply to your own user presets; factory presets are read-only.
-**Toggle the favourite star** on any row to flag it, then use the **Favourites**
+**Toggle the favorite star** on any row to flag it, then use the **Favorites**
 filter to pull up just the sounds you starred.
 
 ## The factory bank
@@ -165,11 +166,11 @@ scratch.
 ## Preset metadata
 
 Presets can carry optional metadata: a **category**, free-form **tags**, an
-**author** name, and a **favourite** flag. The factory bank is fully categorised
+**author** name, and a **favorite** flag. The factory bank is fully categorised
 and tagged, so the browser can show you all the Pads or all the patches by a
 particular author.
 
-You can tag any user preset and flag it as a favourite without reloading the sound:
+You can tag any user preset and flag it as a favorite without reloading the sound:
 the metadata lives separately from the audio state, so browsing and tagging is
 non-destructive.
 
